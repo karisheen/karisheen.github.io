@@ -6,23 +6,27 @@
     <meta name="theme-color" content="#f2efe8" />
     <meta
       name="description"
-      content="Dakari Antoine — backend software engineer. Explore the Crypto Order Flow Terminal and Options Lab: market-data systems, replay, and quantitative pricing."
+      content="Dakari Antoine — backend software engineer. Explore Tapephase, a crypto market microstructure research terminal, and Options Lab, a numerical pricing toolkit."
     />
     <meta property="og:title" content="Dakari Antoine — Software &amp; Quantitative Systems" />
     <meta
       property="og:description"
-      content="Inside the Crypto Order Flow Terminal and Options Lab: public market data, causal replay, and inspectable pricing models."
+      content="Explore Tapephase and Options Lab: cross-venue market data, deterministic replay, and quantitative pricing models."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://karisheen.github.io/" />
     <meta
       property="og:image"
-      content="https://karisheen.github.io/assets/images/terminal-workspace.png"
+      content="https://karisheen.github.io/assets/images/tapephase-midnight.png"
     />
-    <meta property="og:image:alt" content="Current Order Flow Terminal showing Binance BTC/USDT minute candles, native depth, trade tape, and cumulative delta" />
-    <meta property="og:image:width" content="1800" />
-    <meta property="og:image:height" content="1380" />
+    <meta property="og:image:alt" content="Tapephase in Midnight: historical Hyperliquid HYPE perpetual candles, sampled depth and crossed fills from Hydromancer Reservoir." />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dakari Antoine — Software &amp; Quantitative Systems" />
+    <meta name="twitter:description" content="Explore Tapephase and Options Lab: cross-venue market data, deterministic replay, and quantitative pricing models." />
+    <meta name="twitter:image" content="https://karisheen.github.io/assets/images/tapephase-midnight.png" />
+    <meta name="twitter:image:alt" content="Tapephase in Midnight: historical Hyperliquid HYPE perpetual candles, sampled depth and crossed fills from Hydromancer Reservoir." />
     <link rel="canonical" href="https://karisheen.github.io/" />
     <title>Dakari Antoine — Software &amp; Quantitative Systems</title>
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
@@ -78,7 +82,7 @@
               INDEPENDENT ENGINEERING PRACTICE · AUSTIN, TEXAS
             </p>
             <nav class="hero-files" aria-label="Featured project files">
-              <a href="./limit-order-book.html">002 / Crypto Order Flow Terminal ↗</a>
+              <a href="./limit-order-book.html">002 / Tapephase ↗</a>
               <a href="./project2.html">003 / Options Lab ↗</a>
             </nav>
             <h1 id="hero-title">
@@ -294,20 +298,23 @@
               <span class="project-rank">[ 02 ]</span
               ><span>MARKET DATA / REPLAY</span>
             </div>
-            <h3>Crypto Order Flow Terminal</h3>
+            <h3>Tapephase <span class="project-subtitle">— Crypto Market Microstructure Research Terminal</span></h3>
             <p>
-              Inspect multi-venue spot and perpetual markets, including Hyperliquid,
-              through footprints, CVD, and native depth in a React terminal.
-              Python feed capture supports causal replay and constrained paper trading.
+              Did the spread widen before a burst of buying or after it? I built
+              Tapephase to compare spot and perpetual markets, inspect order flow,
+              and replay recorded events in the order they reached the system.
             </p>
             <figure class="project-plate">
-              <a href="./assets/images/terminal-workspace.png" aria-label="Enlarge screenshot of the Crypto Order Flow Terminal">
-                <img src="./assets/images/terminal-card.webp" width="720" height="552" loading="lazy" decoding="async"
-                  alt="Live BTC/USDT minute candles with a depth ladder, order-book imbalance, trade tape, and cumulative delta" />
+              <a href="./assets/images/tapephase-midnight.png" aria-label="Enlarge the Tapephase historical study">
+                <img src="./assets/images/tapephase-midnight.png" width="1920" height="1080" loading="lazy" decoding="async"
+                  alt="Tapephase in Midnight showing HYPE perpetual candles, a sampled order book and crossed fills on Hyperliquid." />
                 <span class="text-link">Enlarge screenshot ↗</span>
               </a>
               <figcaption>
-                <strong>Live capture / Binance spot.</strong> One-minute candles beside the observed book, tape, and signed trade flow.
+                <strong>Historical study / 17 Nov 2026 UTC.</strong> Filtered and charted
+                <a href="https://reservoir.hydromancer.xyz/">Hydromancer Reservoir</a>
+                data (Hydromancer B.V., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+                The book updates once a minute. <a href="./limit-order-book.html#historical-study">Source and playback ↗</a>
               </figcaption>
             </figure>
             <div class="tags">
@@ -316,20 +323,20 @@
             </div>
             <div class="project-bottom">
               <a class="text-link" href="./limit-order-book.html"
-                >Read terminal case study <span aria-hidden="true">↗</span></a
+                >Case study <span aria-hidden="true">↗</span></a
               >
               <a
                 class="text-link"
-                href="https://github.com/karisheen/Limit-Orderbook"
+                href="https://github.com/karisheen/crypto-microstructure-terminal"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Explore repository <span aria-hidden="true">↗</span></a
+                >GitHub repo <span aria-hidden="true">↗</span></a
               >
             </div>
             <div class="project-reason">
-              Explicit provenance and incomplete-depth warnings, with a separate
-              constrained paper simulator. No live order submission or claimed
-              trading edge.
+              A fresh quote can coexist with a stale book. Tapephase tracks them
+              separately and freezes affected paper accounting when continuity breaks.
+              No exchange orders.
             </div>
           </article>
           <article
