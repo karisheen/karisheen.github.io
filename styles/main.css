@@ -304,6 +304,9 @@ h1 em { color: var(--accent); font-family: var(--serif); font-weight: 400; }
 .project-meta { display: flex; justify-content: space-between; gap: 14px; font-size: 9px; color: var(--muted); margin-bottom: 30px; letter-spacing: .05em; }
 .project-rank { color: var(--signal); }
 .project-card h3 { margin-bottom: 18px; font-size: 31px; letter-spacing: -.045em; }
+.project-subtitle { display: block; margin-top: .4em; font-size: .6em; letter-spacing: -.025em; line-height: 1.2; text-wrap: balance; }
+.case-intro .project-subtitle { font-size: clamp(20px, 2.5vw, 34px); }
+.project-plate figcaption a, .case-plate figcaption a { text-decoration: underline; text-underline-offset: 3px; }
 .project-featured h3 { font-size: 42px; }
 .project-card p { font-size: 14px; line-height: 1.72; margin-bottom: 24px; max-width: 570px; }
 .tags { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -615,6 +618,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); height: 22px; cu
 }
 @media (max-width: 600px) {
   html { scroll-padding-top: 74px; }
+  html:has(.site-nav) { scroll-padding-top: 112px; }
   .shell { width: calc(100% - 32px); }
   .header-inner { flex-wrap: wrap; min-height: 66px; padding: 8px 0; }
   .brand { order: 1; }

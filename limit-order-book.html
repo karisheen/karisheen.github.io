@@ -4,22 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#f2efe8" />
-    <meta name="description" content="Crypto Order Flow Terminal: Python-owned market data, a React workspace, causal recording and replay, and constrained paper accounting with explicit evidence limits." />
-    <meta property="og:title" content="Crypto Order Flow Terminal — Dakari Antoine" />
-    <meta property="og:description" content="From public feeds to inspectable order flow: exact native analytics, deterministic replay, and simulated accounting that keeps failure visible." />
+    <meta name="description" content="How I built Tapephase to compare crypto markets, distinguish resting liquidity from executions, replay recorded events and test hypotheses offline." />
+    <meta property="og:title" content="Tapephase — Crypto Market Microstructure Research Terminal" />
+    <meta property="og:description" content="Inside Dakari Antoine’s multi-exchange research terminal: order flow, a Hyperliquid historical study, deterministic replay and simulated execution." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://karisheen.github.io/limit-order-book.html" />
-    <meta property="og:image" content="https://karisheen.github.io/assets/images/terminal-workspace.png" />
-    <meta property="og:image:width" content="1800" />
-    <meta property="og:image:height" content="1380" />
-    <meta property="og:image:alt" content="Current live Binance BTC/USDT workspace with minute candles, native depth, trade tape, and cumulative delta." />
+    <meta property="og:image" content="https://karisheen.github.io/assets/images/tapephase-midnight.png" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:alt" content="Tapephase in Midnight: historical Hyperliquid HYPE perpetual candles, sampled depth and crossed fills from Hydromancer Reservoir." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Crypto Order Flow Terminal — Dakari Antoine" />
-    <meta name="twitter:description" content="Public market data, causal replay, and constrained paper accounting—not live execution." />
-    <meta name="twitter:image" content="https://karisheen.github.io/assets/images/terminal-workspace.png" />
-    <meta name="twitter:image:alt" content="Current live Binance BTC/USDT workspace with minute candles, native depth, trade tape, and cumulative delta." />
+    <meta name="twitter:title" content="Tapephase — Crypto Market Microstructure Research Terminal" />
+    <meta name="twitter:description" content="Inside Dakari Antoine’s multi-exchange research terminal: order flow, a Hyperliquid historical study, deterministic replay and simulated execution." />
+    <meta name="twitter:image" content="https://karisheen.github.io/assets/images/tapephase-midnight.png" />
+    <meta name="twitter:image:alt" content="Tapephase in Midnight: historical Hyperliquid HYPE perpetual candles, sampled depth and crossed fills from Hydromancer Reservoir." />
     <link rel="canonical" href="https://karisheen.github.io/limit-order-book.html" />
-    <title>Crypto Order Flow Terminal — Dakari Antoine</title>
+    <title>Tapephase — Crypto Market Microstructure Research Terminal | Dakari Antoine</title>
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles/main.css" />
     <script src="./scripts/image-viewer.js" defer></script>
@@ -35,41 +35,57 @@
           <dl>
             <div><dt>STATUS</dt><dd>LOCAL RESEARCH TERMINAL</dd></div>
             <div><dt>ROLE</dt><dd>INDEPENDENT SYSTEM DESIGN + ENGINEERING</dd></div>
-            <div><dt>SOURCE</dt><dd>PUBLIC SPOT + PERPETUAL FEEDS</dd></div>
+            <div><dt>SOURCES</dt><dd>SPOT + PERPETUAL FEEDS / OFFLINE STUDIES</dd></div>
             <div><dt>AUTHORITY</dt><dd>PYTHON SESSIONS / REACT UI</dd></div>
             <div><dt>EXECUTION</dt><dd>SIMULATED ONLY</dd></div>
           </dl>
         </aside>
         <div class="case-intro">
-          <p class="eyebrow accent">MARKET MICROSTRUCTURE / EVIDENCE</p>
-          <h1>Crypto Order<br />Flow Terminal</h1>
-          <p class="case-lead">A local research terminal for inspecting native spot and perpetual order books and trades across public venues, replaying recorded events, and simulating orders without placing one on an exchange.</p>
+          <p class="eyebrow accent">MARKET DATA / CAUSAL REPLAY</p>
+          <h1>Tapephase <span class="project-subtitle">— Crypto Market Microstructure Research Terminal</span></h1>
+          <p class="case-lead">Did liquidity disappear before a burst of buying, or did the trades come first? I built Tapephase to investigate that sequence across crypto markets and show when the data can’t settle the question.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">React / TypeScript + Vite</span><span class="tag">WebSockets</span><span class="tag">Recording / Replay</span></div>
           <div class="case-actions">
-            <a class="button button-primary" href="https://github.com/karisheen/Limit-Orderbook/tree/1e814ac866bb12b00aee7aec810f8a6012829ea3">Explore repository ↗</a>
-            <a class="text-link" href="https://raw.githubusercontent.com/karisheen/Limit-Orderbook/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/media/orderbook-demo.mp4">Captioned walkthrough / 2:15 MP4 ↗</a>
+            <a class="button button-primary" href="https://github.com/karisheen/crypto-microstructure-terminal">Explore Tapephase ↗</a>
+            <a class="text-link" href="#historical-study">See the historical study ↓</a>
           </div>
         </div>
       </header>
       <section class="case-contributions" aria-labelledby="lob-contributions-title">
         <h2 id="lob-contributions-title">What I built</h2>
         <ul>
-          <li>Python-owned book reconstruction and analytics, surfaced in a React workspace with explicit source health.</li>
-          <li>Causal recording and deterministic replay that reconstruct auditable session state, including gaps.</li>
-          <li>Simulated spot and perpetual accounting that freezes when analytical continuity is lost.</li>
+          <li>Ten core venue adapters preserve each instrument’s price, quantity, and settlement units across spot and perpetual markets.</li>
+          <li>Python reconstructs books and tracks quote, depth, and trade freshness separately. React displays the results in one workspace.</li>
+          <li>Deterministic replay preserves delivery order and gaps so I can test order-flow hypotheses under explicit fee and latency assumptions.</li>
         </ul>
       </section>
-      <figure class="case-plate">
-        <a href="./assets/images/terminal-workspace.png" aria-label="Enlarge screenshot of the live terminal"><img src="./assets/images/terminal-workspace.png" width="1800" height="1380" fetchpriority="high" decoding="async" alt="Binance BTC/USDT one-minute price and volume chart, with native bids and asks, book imbalance, recent trades, and cumulative delta." /><span class="text-link">Enlarge screenshot ↗</span></a>
-        <figcaption><strong>Live session / Binance BTC/USDT spot.</strong> Captured from the locally running <a class="text-link" href="https://github.com/karisheen/Limit-Orderbook/tree/1e814ac866bb12b00aee7aec810f8a6012829ea3">1e814ac build</a> on 23 November 2026 (UTC). One-minute candles come from venue history; the ladder, tape, and cumulative delta use observed market data. The terminal labels its depth as bounded and preserves the coverage gap.</figcaption>
+      <figure class="case-plate" id="historical-study">
+        <a href="./assets/images/tapephase-midnight.png" aria-label="Enlarge Tapephase’s HYPE perpetual study"><img src="./assets/images/tapephase-midnight.png" width="1920" height="1080" fetchpriority="high" decoding="async" alt="Tapephase in Midnight at 04:09:31 UTC. The HYPE perpetual chart shows closed candles, the 04:09 book sample and more recent crossed fills." /><span class="text-link">Enlarge screenshot ↗</span></a>
+        <figcaption>
+          <strong>Historical study / Hyperliquid HYPE perpetual · 17 Nov 2026 UTC</strong>
+          At 04:09:31 the last crossed fill is less than two seconds old, but the book is about 31 seconds old.
+          The study holds the last sample until the next one arrives. It cannot reconstruct intervening cancellations.
+          <br />Screenshot and playback: <a href="https://reservoir.hydromancer.xyz/">Hydromancer Reservoir</a>,
+          published by <a href="https://hydromancer.xyz/">Hydromancer B.V.</a> under
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I filtered six perpetual markets and a UTC window, omitted identifiers, and charted one-minute candles, 20 levels per side sampled once a minute, and crossed fills only.
+          <a href="https://github.com/karisheen/crypto-microstructure-terminal/blob/7cb6a119f4d4e2a2c45cb2da37307f16370fb483/docs/live-display/reservoir.md">Source revision and method ↗</a>
+        </figcaption>
       </figure>
+      <details class="case-notes">
+        <summary>Watch BTC → HYPE at 4× · 11-second historical animation</summary>
+        <figure class="case-plate">
+          <a href="./assets/images/tapephase-market-switch.gif" aria-label="Enlarge historical BTC to HYPE playback"><img src="./assets/images/tapephase-market-switch.gif" width="1440" height="900" loading="lazy" decoding="async" alt="Playback starts on BTC, switches to HYPE and passes the 04:10 UTC order-book sample." /><span class="text-link">Enlarge playback ↗</span></a>
+          <figcaption><strong>Offline playback / BTC → HYPE</strong>Watch the ladder update at 04:10 UTC while the fills advance on their own timestamps. This is a sampled historical study, not a live feed or a complete trade tape. Close this panel to hide the animation.</figcaption>
+        </figure>
+      </details>
 
       <section class="case-section" aria-labelledby="lob-problem-title">
         <div class="case-section-label"><span>01</span> OPERATOR / RESPONSIBILITY</div>
         <div class="case-copy">
-          <h2 id="lob-problem-title">A chart is not a health certificate.</h2>
-          <p>I built a local terminal that separates market observation, evidence quality, and simulated decisions. Python owns exchange connections, reconstruction, and financial calculations; React presents the workspace. The earlier Streamlit dashboard remains a thin legacy client, not the current architecture.</p>
-          <p>The linked walkthrough begins with recorded public Hyperliquid BTC perpetual data, then switches to a labeled synthetic sandbox. Its accelerated 60-second funding schedule is an explicit simulation assumption—not observed exchange funding.</p>
+          <h2 id="lob-problem-title">A fresh quote can hide a stale book.</h2>
+          <p>I can monitor quotes across exchanges without subscribing to every market’s depth and trades. Opening a market brings its ladder, tape, and footprint into focus. A saved watchlist restores only on request, and a spot listing never stands in for a perpetual with the same ticker.</p>
+          <p>For perpetuals, the terminal keeps mark price, oracle price, open interest, and funding separate from the last trade. If one source falls behind, the others don’t make it current. That distinction also matters when comparing USD, USDT, and USDC quotes.</p>
+          <p>Run <code>tapephase replay</code> or <code>lob replay</code> after <a href="https://github.com/karisheen/crypto-microstructure-terminal/blob/main/docs/QUICKSTART.md#tapephase-and-lob-on-macos">local setup</a> to inspect the six-market study without a provider connection. Personal live display is read-only and requires separate permission.</p>
         </div>
       </section>
 
@@ -88,13 +104,13 @@
             <span class="case-flow-arrow" aria-hidden="true">→</span>
             <div class="case-flow-step"><b>05 / REACT UI</b><span>SESSION-SCOPED WEBSOCKET</span></div>
           </div>
-          <p>Venue adapters preserve instrument identity and apply source-specific sequence, snapshot, and checksum rules. When recording is enabled, original raw bytes branch into durable capture at ingestion; complete normalized transactions are captured before UI presentation. Recorder ownership survives a closed browser; freezing a chart stops neither collection nor recording.</p>
+          <p>The sampled study above cannot tell me the order of events between snapshots. For that question I need a separately authorized recording. In the ordinary operator workspace, I capture raw bytes at ingestion and complete normalized transactions before UI presentation. The adapters apply venue-specific sequence, snapshot, and checksum rules. Closing a browser doesn’t end the recording.</p>
           <p>Each browser document owns an independent Python session, even when feeds are shared. Session/source/generation fences scope WebSocket updates and HTTP mutations. An unavailable live source never silently becomes demo.</p>
           <details class="case-notes">
             <summary>Clocks, replay, and what a seek guarantees</summary>
             <p>Exchange event time is distinct from receive-monotonic time. Ticker candles use exchange time; observed-flow windows use projected receive time. They are not stitched together. Exchange timestamps never sort global replay.</p>
             <p>Raw replay re-decodes original bytes and verifies exact normalized batches; normalized replay skips decoding, not reducer checks. Seek reconstructs a complete causal prefix, clearing future analytical and paper state. Checkpoints and canonical hashes audit reconstruction; speed changes pacing, not economics. Recorded gaps stay gaps, never invented history.</p>
-            <p><a class="text-link" href="https://github.com/karisheen/Limit-Orderbook/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/RECORDING.md">Capture contract ↗</a> · <a class="text-link" href="https://github.com/karisheen/Limit-Orderbook/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/REPLAY.md">Replay contract ↗</a></p>
+            <p><a class="text-link" href="https://github.com/karisheen/crypto-microstructure-terminal/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/RECORDING.md">Capture contract ↗</a> · <a class="text-link" href="https://github.com/karisheen/crypto-microstructure-terminal/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/REPLAY.md">Replay contract ↗</a></p>
           </details>
         </div>
       </section>
@@ -106,12 +122,12 @@
           <p>The spread is the gap between the best displayed ask and bid, not a record of traded prices. A Bid × Ask footprint groups executed volume by price: seller-initiated trades at the bid beside buyer-initiated trades at the ask. Signed trade delta is buyer-initiated volume minus seller-initiated volume; cumulative volume delta (CVD) accumulates that signed flow over the observed window, with unknown aggressor flow kept separate. VWAP is the volume-weighted average execution price. These trade measures describe executions, not disappearing orders. Historical resting-depth overlays remain separate from traded-volume cells. Optional open-interest and funding panes identify their supplying instrument and require compatible observation clocks.</p>
           <figure class="case-plate">
             <a href="./assets/images/terminal-footprint.webp" aria-label="Enlarge screenshot of the recorded Hyperliquid footprint"><img src="./assets/images/terminal-footprint.webp" width="1800" height="1380" loading="lazy" decoding="async" alt="Recorded Hyperliquid BTC perpetual replay at delivery 481: bid × ask footprint cells and executed-volume profile alongside the depth ladder and trade tape." /><span class="text-link">Enlarge screenshot ↗</span></a>
-            <figcaption><strong>Recorded session / Hyperliquid BTC perpetual.</strong> The same build, paused at delivery 481 of 802 in public-market capture <code>7b570bb7</code>. The heatmap and footprint count executions at each price; the ladder shows resting liquidity. This is recorded observation, not a synthetic book or a live quote.</figcaption>
+            <figcaption><strong>Archived replay / Hyperliquid BTC perpetual · build 1e814ac</strong>Paused at delivery 481 of 802 in public-market capture <code>7b570bb7</code>. The footprint counts executions at each price; the ladder shows resting liquidity. This is a native recording, separate from the Reservoir study.</figcaption>
           </figure>
           <details class="case-notes">
             <summary>Exact native evidence versus indicative aggregates</summary>
             <p>Native decimal values retain instrument, units, source references, and eligibility. Missing depth invalidates a full-band calculation; unknown aggressor flow stays unknown. Cross-venue USD/USDT/USDC displays combine quotes without conversion and are explicitly indicative—not executable spreads or paper-order prices.</p>
-            <p><a class="text-link" href="https://github.com/karisheen/Limit-Orderbook/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/ANALYTICS.md">Analytics definitions ↗</a></p>
+            <p><a class="text-link" href="https://github.com/karisheen/crypto-microstructure-terminal/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/ANALYTICS.md">Analytics definitions ↗</a></p>
           </details>
         </div>
       </section>
@@ -120,13 +136,19 @@
         <div class="case-section-label"><span>04</span> MEASUREMENT / REGRESSIONS</div>
         <div class="case-copy">
           <h2 id="lob-evidence-title">A bounded measurement, not a latency promise.</h2>
-          <p>The repository reports <strong>47.6 ms browser receive-to-paint p95</strong> during a four-minute, one-browser, 34-stream live observation. This sampled presentation benchmark is neither exchange-to-screen latency nor sustained-capacity certification.</p>
-          <p><a class="text-link" href="https://github.com/karisheen/Limit-Orderbook/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/STABILITY_REVIEW.md#finite-live-acceptance">Measurement conditions ↗</a> · <a class="text-link" href="https://github.com/karisheen/Limit-Orderbook/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/evidence/terminal-stability-live.json">Committed receipt ↗</a></p>
+          <p>For the <a href="https://github.com/karisheen/crypto-microstructure-terminal/tree/7cb6a119f4d4e2a2c45cb2da37307f16370fb483">Tapephase release</a>, the <a href="https://github.com/karisheen/crypto-microstructure-terminal/actions/runs/49712893170">offline checks</a> passed 5,571 Python tests, 642 frontend tests, and 226 Chromium cases. Three live-only cases were skipped. These checks cover software behavior, not exchange availability or trading performance.</p>
+          <p>An earlier four-minute observation of 34 live streams in one browser measured <strong>47.6 ms browser receive-to-paint p95</strong>. That measures one part of the display pipeline, not exchange-to-screen latency or a performance guarantee for the current release.</p>
+          <p><a class="text-link" href="https://github.com/karisheen/crypto-microstructure-terminal/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/STABILITY_REVIEW.md#finite-live-acceptance">Measurement conditions ↗</a> · <a class="text-link" href="https://github.com/karisheen/crypto-microstructure-terminal/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/evidence/terminal-stability-live.json">Committed receipt ↗</a></p>
           <figure class="case-plate">
             <a href="./assets/images/terminal-price.png" aria-label="Enlarge screenshot: terminal failure handling"><img src="./assets/images/terminal-price.png" width="1800" height="1125" loading="lazy" decoding="async" alt="Binance ticker-history chart still visible while the terminal reports analytical_queue_overflow and an unavailable observed book." /><span class="text-link">Enlarge screenshot ↗</span></a>
-            <figcaption><strong>Failure case / independent data paths.</strong> In this separate live capture, REST candles remain visible after the observed-book collector overflows. A current chart is not evidence of a healthy book. <a class="text-link" href="https://github.com/karisheen/Limit-Orderbook/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/evidence/chart-redesign/live-price-1440-dark.png">Upstream screenshot ↗</a></figcaption>
+            <figcaption><strong>Archived failure case / independent data paths</strong>In this separate live capture, REST candles remain visible after the observed-book collector overflows. A current chart is not evidence of a healthy book. <a class="text-link" href="https://github.com/karisheen/crypto-microstructure-terminal/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/evidence/chart-redesign/live-price-1440-dark.png">Upstream screenshot ↗</a></figcaption>
           </figure>
-          <p>Inspectable regressions cover <a href="https://github.com/karisheen/Limit-Orderbook/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/tests/test_replay.py">replay parity and seek</a>, <a href="https://github.com/karisheen/Limit-Orderbook/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/tests/test_workstation_analytics.py">analytical exclusions</a>, and <a href="https://github.com/karisheen/Limit-Orderbook/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/tests/test_workstation_paper_perpetual.py">perpetual accounting</a>. Evidence links are pinned to revision <code>1e814ac</code>; these are upstream receipts, not newly reproduced results.</p>
+          <details class="case-notes">
+            <summary>Earlier build · 1e814ac · captures, walkthrough, and regression tests</summary>
+            <p>The <a href="https://github.com/karisheen/crypto-microstructure-terminal/tree/1e814ac866bb12b00aee7aec810f8a6012829ea3">archived build</a> predates the Tapephase name. Its <a href="./assets/images/terminal-workspace.png">Binance BTC/USDT spot screenshot</a> from 23 November 2026 UTC shows venue candles alongside bounded depth and a coverage gap.</p>
+            <p>The <a href="https://raw.githubusercontent.com/karisheen/crypto-microstructure-terminal/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/media/orderbook-demo.mp4">captioned walkthrough (2:15 MP4)</a> switches from recorded Hyperliquid BTC perpetual data to a synthetic sandbox. Its 60-second funding schedule is a simulation assumption.</p>
+            <p>Tests at that revision cover <a href="https://github.com/karisheen/crypto-microstructure-terminal/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/tests/test_replay.py">replay parity and seek</a>, <a href="https://github.com/karisheen/crypto-microstructure-terminal/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/tests/test_workstation_analytics.py">analytical exclusions</a>, and <a href="https://github.com/karisheen/crypto-microstructure-terminal/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/tests/test_workstation_paper_perpetual.py">perpetual accounting</a>. The historical results were not rerun for this case study.</p>
+          </details>
         </div>
       </section>
 
@@ -139,10 +161,10 @@
             <summary>Fail-closed economics and paper limits</summary>
             <p>Perpetual margin, leverage, funding, and protective liquidation use declared models, not exchange risk tiers. Liquidation may remain partial or leave debt. There is no passive queue-fill, borrowing, or market-impact model. Unknown fees, conversion evidence, or insufficient depth are unavailable, not zero.</p>
             <p>Analytical continuity loss freezes affected accounting at its last complete prefix. Reconnection cannot repair or thaw that run; an explicit new run establishes a new boundary.</p>
-            <p><a class="text-link" href="https://github.com/karisheen/Limit-Orderbook/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/CONTRACTS.md">Accounting contracts ↗</a></p>
+            <p><a class="text-link" href="https://github.com/karisheen/crypto-microstructure-terminal/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/CONTRACTS.md">Accounting contracts ↗</a></p>
           </details>
-          <p>Offline research uses chronological purging, embargo, and cost/latency stress on independent unfunded markouts—not a funded portfolio backtest. The CLI runs experiments; the terminal reads retained reports. <a href="https://github.com/karisheen/Limit-Orderbook/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/STRATEGY_RESEARCH.md">Research hypotheses</a> are not validated alpha.</p>
-          <p>No live execution, wallets, Rust HFT engine, automated market making, or funding-arbitrage strategy is implemented. Public-feed support does not guarantee regional access or financial readiness.</p>
+          <p>The offline research runner tests depth imbalance, order-flow imbalance, and executed trade flow against subsequent price moves. It purges overlapping outcomes at split boundaries, leaves a time gap before evaluation, and varies cost and latency assumptions. Each observation stands alone, without a shared portfolio.</p>
+          <p>The <a href="https://github.com/karisheen/crypto-microstructure-terminal/blob/1e814ac866bb12b00aee7aec810f8a6012829ea3/docs/STRATEGY_RESEARCH.md">original research hypotheses</a> are not evidence of a trading edge. Tapephase does not send exchange orders.</p>
         </div>
       </section>
 
